@@ -1,0 +1,213 @@
+---
+import { Image } from "astro:assets";
+import Grain from "./Grain.astro";
+
+import basementCombined from "../assets/gallery/basement-combined.jpg";
+import kitchenRenoCombined from "../assets/gallery/kitchen-reno-combined.jpg";
+import microwaveStoveCombined from "../assets/gallery/microwave-stove-combined.jpg";
+import bathroomVentCombined from "../assets/gallery/bathroom-vent-combined.jpg";
+import kitchenSinkSteelCombined from "../assets/gallery/kitchen-sink-steel-combined.jpg";
+import livingAreaBefore from "../assets/gallery/living-area-before.jpg";
+import livingAreaAfter from "../assets/gallery/living-area-after.jpg";
+import bathroomCounterBefore from "../assets/gallery/bathroom-counter-before.jpg";
+import bathroomCounterAfter from "../assets/gallery/bathroom-counter-after.jpg";
+import windowBefore from "../assets/gallery/window-before.jpg";
+import windowAfter from "../assets/gallery/window-after.jpg";
+import bathroomSinkBefore from "../assets/gallery/bathroom-sink-before.jpg";
+import bathroomSinkAfter from "../assets/gallery/bathroom-sink-after.jpg";
+import kitchenSinkGraniteBefore from "../assets/gallery/kitchen-sink-granite-before.jpg";
+import kitchenSinkGraniteAfter from "../assets/gallery/kitchen-sink-granite-after.jpg";
+
+// Real before/after pairs from the client's Instagram Before/After
+// highlights. TODO: replace with client originals — every image here is a
+// compressed IG export. The four "combined" pairs are single story graphics
+// the client already posted as one before+after image. The rest are two
+// separate story posts matched here by shared subject (same sink, same
+// soap bottle, same window view, same furniture) since the client posted
+// them as separate before/after frames rather than one composite.
+const pairs = [
+  { type: "combined", label: "Basement renovation cleanup", src: basementCombined },
+  { type: "combined", label: "Kitchen renovation cleanup", src: kitchenRenoCombined },
+  { type: "combined", label: "Kitchen sink", src: kitchenSinkSteelCombined },
+  { type: "combined", label: "Microwave & stove", src: microwaveStoveCombined },
+  { type: "combined", label: "Bathroom exhaust vent", src: bathroomVentCombined },
+  { type: "split", label: "Living area", before: livingAreaBefore, after: livingAreaAfter },
+  { type: "split", label: "Bathroom counter", before: bathroomCounterBefore, after: bathroomCounterAfter },
+  { type: "split", label: "Window", before: windowBefore, after: windowAfter },
+  { type: "split", label: "Bathroom sink", before: bathroomSinkBefore, after: bathroomSinkAfter },
+  { type: "split", label: "Kitchen sink", before: kitchenSinkGraniteBefore, after: kitchenSinkGraniteAfter },
+] as const;
+---
+
+<section id="gallery" class="relative overflow-hidden bg-moss py-16 text-bone sm:py-20" data-gallery>
+  <Grain opacity={0.08} />
+
+  <div class="relative z-10 mx-auto flex max-w-6xl items-end justify-between gap-6 px-6">
+    <div>
+      <h2 class="font-display text-4xl uppercase leading-none tracking-tight sm:text-5xl">
+        Before &amp; After
+      </h2>
+      <p class="mt-4 max-w-[60ch] font-sans text-base text-bone/70">
+        Real results from real cleans, straight from our Instagram.
+      </p>
+    </div>
+
+    <div class="flex shrink-0 gap-2">
+      <button type="button" class="gallery-arrow" data-dir="-1" aria-label="Previous">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
+          <path d="M15 5l-7 7 7 7" />
+        </svg>
+      </button>
+      <button type="button" class="gallery-arrow" data-dir="1" aria-label="Next">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
+          <path d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="gallery-track relative z-10 mt-10 flex gap-5 overflow-x-auto px-6 pb-4">
+    {
+      pairs.map((pair) => (
+        <figure class="flex h-72 flex-none snap-start flex-col sm:h-80 lg:h-[26rem]">
+          {pair.type === "combined" ? (
+            <div class="aspect-[4/5] h-full overflow-hidden">
+              <Image
+                src={pair.src}
+                alt={`${pair.label}, before and after`}
+                width={800}
+                height={1000}
+                loading="lazy"
+                class="h-full w-full object-cover"
+              />
+            </div>
+          ) : (
+            <div class="flex aspect-[4/5] h-full gap-0.5 overflow-hidden">
+              <div class="relative h-full w-1/2 overflow-hidden">
+                <Image
+                  src={pair.before}
+                  alt={`${pair.label}, before`}
+                  width={500}
+                  height={1000}
+                  loading="lazy"
+                  class="h-full w-full object-cover"
+                />
+                <span class="absolute bottom-2 left-2 font-sans text-xs font-semibold uppercase tracking-wide text-bone/90">
+                  Before
+                </span>
+              </div>
+              <div class="relative h-full w-1/2 overflow-hidden">
+                <Image
+                  src={pair.after}
+                  alt={`${pair.label}, after`}
+                  width={500}
+                  height={1000}
+                  loading="lazy"
+                  class="h-full w-full object-cover"
+                />
+                <span class="absolute bottom-2 left-2 font-sans text-xs font-semibold uppercase tracking-wide text-bone/90">
+                  After
+                </span>
+              </div>
+            </div>
+          )}
+          <figcaption class="mt-3 font-sans text-sm text-bone/70">{pair.label}</figcaption>
+        </figure>
+      ))
+    }
+  </div>
+
+  <div class="relative z-10 mt-2 flex flex-wrap items-center justify-center gap-1 px-6">
+    {
+      pairs.map((_, i) => (
+        <button type="button" class="gallery-dot" data-index={i} aria-label={`Go to slide ${i + 1}`}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="h-4 w-4">
+            <path d="M12 3C7 3 3 7 3 13c0 4 3 7 7 7 6 0 11-5 11-14 0-1-.2-2-.5-3-3 1-6 2-8.5 4.5C10 9.5 9 12 9 15" />
+          </svg>
+        </button>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .gallery-track {
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gallery-track {
+      scroll-behavior: auto;
+    }
+  }
+  .gallery-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gallery-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--color-bone) 30%, transparent);
+    color: var(--color-bone);
+  }
+  .gallery-arrow:hover {
+    border-color: color-mix(in srgb, var(--color-bone) 60%, transparent);
+  }
+
+  .gallery-dot {
+    display: inline-flex;
+    padding: 0.35rem;
+    color: var(--color-bone);
+    opacity: 0.35;
+    transition: opacity 0.15s ease;
+  }
+  .gallery-dot.is-active {
+    opacity: 1;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-gallery]").forEach((root) => {
+    const track = root.querySelector<HTMLElement>(".gallery-track");
+    if (!track) return;
+    const figures = [...track.querySelectorAll<HTMLElement>("figure")];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>(".gallery-dot")];
+    const arrows = root.querySelectorAll<HTMLButtonElement>(".gallery-arrow");
+
+    arrows.forEach((arrow) => {
+      arrow.addEventListener("click", () => {
+        const dir = Number(arrow.dataset.dir);
+        const first = figures[0];
+        const gap = parseFloat(getComputedStyle(track).columnGap || "0");
+        const amount = (first.getBoundingClientRect().width + gap) * dir;
+        track.scrollBy({ left: amount });
+      });
+    });
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener("click", () => {
+        const figure = figures[i];
+        if (!figure) return;
+        track.scrollTo({ left: figure.offsetLeft - track.offsetLeft });
+      });
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const idx = figures.indexOf(entry.target as HTMLElement);
+          if (idx === -1) return;
+          dots[idx]?.classList.toggle("is-active", entry.isIntersecting);
+        });
+      },
+      { root: track, threshold: 0.6 },
+    );
+
+    figures.forEach((figure) => observer.observe(figure));
+  });
+</script>

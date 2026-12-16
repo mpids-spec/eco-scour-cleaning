@@ -1,0 +1,403 @@
+---
+import { business, has } from "../data/business.js";
+
+const today = new Date().toISOString().split("T")[0];
+const primaryPhone = has(business.phones) ? business.phones[0] : "";
+---
+
+<section id="contact" class="bg-clay py-16 text-ink sm:py-20">
+  <div class="mx-auto max-w-3xl px-6">
+    <h2 class="font-display text-4xl uppercase leading-none tracking-tight sm:text-5xl">
+      Get a free quote
+    </h2>
+    <p class="mt-4 max-w-[60ch] font-sans text-base text-ink/70">
+      Tell us about your space and we'll get back to you with a quote. No
+      obligation.
+    </p>
+
+    <form
+      name="quote"
+      method="POST"
+      action="/#contact"
+      data-netlify="true"
+      data-netlify-honeypot="bot-field"
+      class="quote-form mt-10"
+    >
+      <input type="hidden" name="form-name" value="quote" />
+      <p class="hidden-field">
+        <label>
+          Leave this field blank
+          <input name="bot-field" tabindex="-1" autocomplete="off" />
+        </label>
+      </p>
+
+      <div class="quote-form__fields">
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div class="flex flex-col gap-2">
+            <label for="name" class="font-sans text-sm font-medium">
+              Name
+            </label>
+            <input id="name" name="name" type="text" required class="form-input" />
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label for="email" class="font-sans text-sm font-medium">
+              Email
+            </label>
+            <input id="email" name="email" type="email" required class="form-input" />
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label for="phone" class="font-sans text-sm font-medium">
+              Phone
+            </label>
+            <input id="phone" name="phone" type="tel" required class="form-input" />
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label for="service" class="font-sans text-sm font-medium">
+              Service
+            </label>
+            <select id="service" name="service" required class="form-input">
+              <option value="" disabled selected>Choose a service</option>
+              {business.services.map((s) => <option value={s}>{s}</option>)}
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label for="date" class="font-sans text-sm font-medium">
+              Preferred date
+            </label>
+            <div class="date-picker">
+              <input id="date" name="date" type="date" min={today} class="form-input w-full" />
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-col gap-2">
+          <label for="message" class="font-sans text-sm font-medium">
+            Anything else we should know?
+          </label>
+          <textarea id="message" name="message" rows="4" class="form-input resize-none"></textarea>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <button
+            type="submit"
+            class="submit-btn inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 font-sans text-sm font-semibold text-bone hover:bg-ink/85"
+          >
+            Send request <span aria-hidden="true">→</span>
+          </button>
+
+          {has(primaryPhone) && (
+            <a
+              href={`tel:+1${primaryPhone.replace(/\D/g, "")}`}
+              class="inline-flex items-center gap-2 rounded-full border border-ink/25 px-6 py-3 font-sans text-sm font-semibold text-ink hover:border-ink/50"
+            >
+              Call us instead
+            </a>
+          )}
+        </div>
+      </div>
+
+      <p class="form-status mt-6 font-sans text-sm" role="status" aria-live="polite" hidden></p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .hidden-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .form-input {
+    border: 1px solid color-mix(in srgb, var(--color-ink) 20%, transparent);
+    background: var(--color-bone);
+    padding: 0.65rem 0.9rem;
+    border-radius: 0.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: var(--color-ink);
+  }
+  .form-input:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  .date-picker {
+    position: relative;
+  }
+</style>
+
+{/*
+  The calendar popup markup below is built at runtime via innerHTML (see
+  the script), so it never gets Astro's scoped data-astro-cid attribute.
+  A normal scoped <style> block would silently fail to match any of it —
+  these rules must stay global.
+*/}
+<style is:global>
+  .date-picker__popup {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    z-index: 30;
+    width: 17rem;
+    background: var(--color-bone);
+    border: 1px solid color-mix(in srgb, var(--color-ink) 15%, transparent);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    box-shadow: 0 16px 36px rgba(13, 13, 13, 0.2);
+  }
+  .date-picker__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: 0.75rem;
+  }
+  .date-picker__nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    border: none;
+    background: none;
+    color: var(--color-ink);
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+  .date-picker__nav:hover {
+    background: color-mix(in srgb, var(--color-ink) 8%, transparent);
+  }
+  .date-picker__weekdays,
+  .date-picker__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+  }
+  .date-picker__weekdays {
+    margin-bottom: 0.35rem;
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    text-align: center;
+    color: color-mix(in srgb, var(--color-ink) 50%, transparent);
+  }
+  .date-picker__grid {
+    gap: 0.15rem;
+  }
+  .date-picker__day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    color: var(--color-ink);
+    border: none;
+    background: none;
+  }
+  .date-picker__day:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-moss) 18%, transparent);
+  }
+  .date-picker__day.is-selected {
+    background: var(--color-moss);
+    color: var(--color-bone);
+  }
+  .date-picker__day:disabled {
+    opacity: 0.3;
+  }
+
+  /* Same rule: built via status.innerHTML at runtime, must stay global. */
+  .status-panel {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid transparent;
+  }
+  .status-panel--success {
+    background: color-mix(in srgb, var(--color-moss) 14%, var(--color-bone));
+    border-color: color-mix(in srgb, var(--color-moss) 35%, transparent);
+  }
+  .status-panel--error {
+    background: color-mix(in srgb, #9a3b3b 10%, var(--color-bone));
+    border-color: color-mix(in srgb, #9a3b3b 35%, transparent);
+  }
+  .status-panel__icon {
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+  }
+  .status-panel--success .status-panel__icon {
+    color: var(--color-moss);
+  }
+  .status-panel--error .status-panel__icon {
+    color: #9a3b3b;
+  }
+  .status-panel__title {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-size: 1.5rem;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+  .status-panel__body {
+    margin-top: 0.4rem;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    color: color-mix(in srgb, var(--color-ink) 80%, transparent);
+  }
+</style>
+
+<script>
+  // Native <input type="date"> is a no-JS fallback (real browser date
+  // picker, unstylable). When JS runs, swap it for a small custom calendar
+  // in brand colors; the input still holds/submits the same ISO value.
+  function setupDatePicker(input: HTMLInputElement) {
+    const wrapper = input.closest<HTMLElement>(".date-picker");
+    if (!wrapper) return;
+
+    const todayIso = new Date().toISOString().split("T")[0];
+    input.min = todayIso;
+    input.readOnly = true;
+    input.type = "text";
+    input.placeholder = "Select a date";
+
+    const popup = document.createElement("div");
+    popup.className = "date-picker__popup";
+    popup.hidden = true;
+    wrapper.appendChild(popup);
+
+    const viewDate = new Date();
+    viewDate.setDate(1);
+
+    function render() {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const year = viewDate.getFullYear();
+      const month = viewDate.getMonth();
+      const startOffset = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const monthLabel = viewDate.toLocaleDateString("en-US", {
+        month: "long",
+        year: "numeric",
+      });
+
+      let days = "";
+      for (let i = 0; i < startOffset; i++) days += "<span></span>";
+      for (let d = 1; d <= daysInMonth; d++) {
+        const date = new Date(year, month, d);
+        const iso = `${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        const disabled = date < today;
+        const selected = input.value === iso;
+        days += `<button type="button" class="date-picker__day${selected ? " is-selected" : ""}" data-date="${iso}" ${disabled ? "disabled" : ""}>${d}</button>`;
+      }
+
+      popup.innerHTML = `
+        <div class="date-picker__header">
+          <button type="button" class="date-picker__nav" data-nav="-1" aria-label="Previous month">&#8249;</button>
+          <span>${monthLabel}</span>
+          <button type="button" class="date-picker__nav" data-nav="1" aria-label="Next month">&#8250;</button>
+        </div>
+        <div class="date-picker__weekdays">
+          <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+        </div>
+        <div class="date-picker__grid">${days}</div>
+      `;
+    }
+
+    render();
+
+    popup.addEventListener("click", (event) => {
+      const target = event.target as HTMLElement;
+      const nav = target.closest<HTMLButtonElement>(".date-picker__nav");
+      const day = target.closest<HTMLButtonElement>(".date-picker__day");
+      if (nav) {
+        viewDate.setMonth(viewDate.getMonth() + Number(nav.dataset.nav));
+        render();
+      } else if (day && !day.disabled && day.dataset.date) {
+        input.value = day.dataset.date;
+        input.dispatchEvent(new Event("change", { bubbles: true }));
+        popup.hidden = true;
+      }
+    });
+
+    input.addEventListener("click", () => {
+      popup.hidden = !popup.hidden;
+      if (!popup.hidden) render();
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!wrapper.contains(event.target as Node)) popup.hidden = true;
+    });
+  }
+
+  document
+    .querySelectorAll<HTMLInputElement>('input[type="date"]')
+    .forEach(setupDatePicker);
+
+  const form = document.querySelector<HTMLFormElement>('form[name="quote"]');
+  if (form) {
+    const fields = form.querySelector<HTMLElement>(".quote-form__fields");
+    const status = form.querySelector<HTMLElement>(".form-status");
+    const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!status || !submitBtn) return;
+
+      submitBtn.disabled = true;
+      status.hidden = false;
+      status.className = "form-status mt-6 font-sans text-sm text-ink/60";
+      status.textContent = "Sending...";
+
+      const params = new URLSearchParams();
+      new FormData(form).forEach((value, key) => params.append(key, String(value)));
+
+      const checkIcon = `<svg class="status-panel__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M8 12.5l2.5 2.5L16 9.5" /></svg>`;
+      const warnIcon = `<svg class="status-panel__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><line x1="12" y1="7.5" x2="12" y2="13" /><circle cx="12" cy="16.5" r="0.75" fill="currentColor" stroke="none" /></svg>`;
+
+      try {
+        const response = await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: params.toString(),
+        });
+        if (!response.ok) throw new Error(String(response.status));
+
+        fields?.setAttribute("hidden", "");
+        status.className = "form-status mt-6";
+        status.innerHTML = `
+          <div class="status-panel status-panel--success">
+            ${checkIcon}
+            <div>
+              <p class="status-panel__title">Got it.</p>
+              <p class="status-panel__body">We'll be in touch shortly with your quote.</p>
+            </div>
+          </div>
+        `;
+      } catch {
+        status.className = "form-status mt-6";
+        status.innerHTML = `
+          <div class="status-panel status-panel--error">
+            ${warnIcon}
+            <div>
+              <p class="status-panel__title">Didn't go through.</p>
+              <p class="status-panel__body">Please call us instead, or try again in a moment.</p>
+            </div>
+          </div>
+        `;
+        submitBtn.disabled = false;
+      }
+    });
+  }
+</script>

@@ -1,0 +1,95 @@
+---
+// Time (not price) ranges from the client's own published FAQ. These four
+// categories are the client's own labels, independent of the five names in
+// Services — do not try to reconcile them, that's how the FAQ was written.
+const categories = [
+  { name: "Regular Cleaning", range: "3-6 hours" },
+  { name: "Deep Cleaning", range: "4-6+ hours" },
+  { name: "Move-In / Move-Out", range: "6-8+ hours" },
+  { name: "Office Cleaning", range: "3-5 hours" },
+];
+---
+
+<section class="bg-clay py-16 text-ink sm:py-20">
+  <div class="mx-auto max-w-3xl px-6">
+    <h2 class="font-display text-4xl uppercase leading-none tracking-tight sm:text-5xl">
+      How long will it take?
+    </h2>
+    <p class="mt-4 font-sans text-base text-ink/70">
+      Pick a service to see the typical time on-site.
+    </p>
+
+    <div class="mt-10" data-estimator>
+      <div class="flex flex-wrap gap-3" role="radiogroup" aria-label="Choose a service to estimate time for">
+        {
+          categories.map((cat, i) => (
+            <label class="estimator__label inline-flex cursor-pointer">
+              <input
+                type="radio"
+                name="estimator-service"
+                value={i}
+                checked={i === 0}
+                class="sr-only"
+              />
+              <span class="rounded-full border border-ink/25 px-5 py-2 font-sans text-sm font-medium text-ink/70">
+                {cat.name}
+              </span>
+            </label>
+          ))
+        }
+      </div>
+
+      <div class="mt-8">
+        {
+          categories.map((cat, i) => (
+            <p
+              class="estimator__panel font-display text-4xl uppercase tracking-tight"
+              data-panel={i}
+              hidden={i !== 0}
+            >
+              {cat.range}
+            </p>
+          ))
+        }
+      </div>
+    </div>
+
+    <p class="mt-6 max-w-[60ch] font-sans text-sm italic text-ink/60">
+      Approximate, based on one cleaner. Varies with the size of your space
+      and level of dirtiness.
+    </p>
+
+    <a
+      href="#contact"
+      class="mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 font-sans text-sm font-semibold text-bone hover:bg-ink/85"
+    >
+      Get a free quote <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .estimator__label input:checked + span {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-bone);
+  }
+  .estimator__label input:focus-visible + span {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-estimator]").forEach((root) => {
+    const radios = root.querySelectorAll<HTMLInputElement>('input[type="radio"]');
+    const panels = root.querySelectorAll<HTMLElement>("[data-panel]");
+    radios.forEach((radio) => {
+      radio.addEventListener("change", () => {
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.panel !== radio.value;
+        });
+      });
+    });
+  });
+</script>

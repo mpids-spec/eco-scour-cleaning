@@ -1,0 +1,194 @@
+---
+import { Image } from "astro:assets";
+import { business } from "../data/business.js";
+
+// PREVIEW ONLY — not committed/pushed. Local-only stand-ins so the client can
+// see the card layout with photos in place; swap for real per-service photos.
+import photoWeekly from "../assets/gallery/bathroom-sink-after.jpg";
+import photoDeep from "../assets/gallery/window-after.jpg";
+import photoMoveInOut from "../assets/gallery/living-area-after.jpg";
+import photoResidential from "../assets/gallery/bathroom-counter-after.jpg";
+import photoPostConstruction from "../assets/gallery/basement-combined.jpg";
+const previewPhotos = [photoResidential, photoWeekly, photoDeep, photoMoveInOut, photoPostConstruction];
+
+// Editorial copy describing each named service — not client-supplied facts,
+// so kept out of business.js. No pricing, guarantees, or scope claims beyond
+// what the service name itself implies.
+const descriptions = [
+  "Homes and workplaces, cleaned top to bottom with eco steam and non-toxic products.",
+  "Recurring upkeep on your schedule: floors, dusting, kitchens, bathrooms, and trash, every time.",
+  "A more thorough pass through the spots a regular clean doesn't reach.",
+  "A full turnover clean before new keys change hands.",
+  "Dust and debris cleared out after a renovation or build.",
+];
+
+// The client's real September promo ("1 FREE LABOUR HOUR with any September
+// cleaning") named exactly three services: Regular, Deep, and Move-In/Out
+// cleaning. Mapped onto our five service names — only those three get the
+// promo badge. TODO: this is a dated promo; drop the flag (or make it a real
+// business.js field) once September ends or the client confirms otherwise.
+const promoFlags = [false, true, true, true, false];
+
+// Promo services lead (they fill the top row of 3), non-promo services
+// follow in a centered row of 2 — keeps the offer visible above the fold
+// of this section. business.js itself stays in the client's original
+// published order; this reordering is purely a display concern.
+const services = business.services
+  .map((name, i) => ({
+    name,
+    description: descriptions[i],
+    hasPromo: promoFlags[i],
+    photo: previewPhotos[i],
+  }))
+  .sort((a, b) => Number(b.hasPromo) - Number(a.hasPromo));
+
+// TODO: swap each .service-card__art placeholder for a real per-service photo
+// once supplied. Drop an <img class="h-full w-full object-cover" src="..." />
+// in place of the placeholder icon+label below — the arch clip stays as-is.
+// The "Your photo here" label is a proposal-viewing aid (this build has no
+// clean, caption-free photos to use yet) so the client sees at a glance
+// where their own photography will go — remove it the moment a real photo
+// is dropped in.
+---
+
+<section id="services" class="bg-pine py-16 text-bone sm:py-20">
+  <div class="mx-auto max-w-6xl px-6">
+    <h2 class="font-display text-4xl uppercase leading-none tracking-tight sm:text-5xl">
+      Our Services
+    </h2>
+
+    <div class="mt-12 flex flex-wrap justify-center gap-x-10 gap-y-12">
+      {
+        services.map((service, i) => (
+          <a
+            href="#contact"
+            data-service={service.name}
+            class="service-card group block w-full text-center sm:w-[calc(50%-1.25rem)] lg:w-[calc((100%-5rem)/3)]"
+          >
+            <div class="relative">
+              <div
+                class:list={[
+                  "service-card__art relative isolate aspect-[6/5] w-full overflow-hidden group-hover:brightness-110",
+                  i % 2 === 0 ? "bg-moss" : "bg-pine",
+                ]}
+              >
+                <Image
+                  src={service.photo}
+                  alt=""
+                  width={800}
+                  height={667}
+                  class="h-full w-full object-cover"
+                />
+              </div>
+
+              {service.hasPromo && (
+                <div class="promo-badge absolute -left-6 -top-6 z-20">
+                  <span class="promo-badge__glow" aria-hidden="true" />
+                  <svg
+                    class="promo-badge__scribble"
+                    viewBox="0 0 170 100"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path d="M15,50 C11,22 42,9 85,9 C132,9 161,20 157,51 C153,82 114,92 80,91 C38,90 19,79 15,50 Z" />
+                  </svg>
+                  <span class="promo-badge__text">
+                    <span class="promo-badge__line1">1 hour free</span>
+                    <span class="promo-badge__line2">in September</span>
+                  </span>
+                </div>
+              )}
+            </div>
+
+            <p class="mt-7 font-display text-2xl uppercase tracking-tight">{service.name}</p>
+            <p class="mx-auto mt-2 max-w-[32ch] font-sans text-base text-bone/60">
+              {service.description}
+            </p>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="mt-12 flex flex-col items-start gap-6 border-t border-bone/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex flex-col items-start gap-2 font-sans text-sm text-bone/70 sm:flex-row sm:items-center sm:gap-3">
+        <span class="whitespace-nowrap rounded-full border border-bone/30 px-3 py-1">Custom quote</span>
+        <span>Every job is quoted for your space, no fixed price list yet.</span>
+      </div>
+      <a
+        href="#contact"
+        class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 font-sans text-sm font-semibold text-bone hover:bg-ink/85 sm:w-auto"
+      >
+        Get a free quote <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .service-card__art {
+    border-radius: 999px 999px 14px 14px;
+  }
+
+  /* `absolute` (Tailwind, on the element) sets position — do not redeclare
+     `position` here, a same-specificity class rule would win the cascade
+     over Tailwind's utility and silently drop the badge back into flow. */
+  .promo-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 148px;
+    height: 92px;
+    padding: 8px 20px;
+    transform: rotate(-8deg);
+  }
+  .promo-badge__glow {
+    position: absolute;
+    inset: -16px;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(74, 190, 107, 0.7), transparent 70%);
+    filter: blur(11px);
+  }
+  .promo-badge__scribble {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    stroke: #0d0d0d;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+  }
+  .promo-badge__text {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-family: var(--font-sans);
+    color: #0d0d0d;
+  }
+  .promo-badge__line1 {
+    font-size: 0.95rem;
+    line-height: 1.1;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  .promo-badge__line2 {
+    font-size: 0.68rem;
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+</style>
+
+<script>
+  // Clicking a service card pre-fills the quote form's service select before
+  // the same-page anchor jump to #contact happens.
+  document.querySelectorAll<HTMLAnchorElement>(".service-card[data-service]").forEach((card) => {
+    card.addEventListener("click", () => {
+      const select = document.querySelector<HTMLSelectElement>("#service");
+      if (!select || !card.dataset.service) return;
+      select.value = card.dataset.service;
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+  });
+</script>

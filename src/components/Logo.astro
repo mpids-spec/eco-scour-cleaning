@@ -1,0 +1,34 @@
+---
+interface Props {
+  size?: "sm" | "lg";
+}
+
+const { size = "sm" } = Astro.props;
+---
+
+<a href="/" aria-label="Eco Scour Cleaning, home" class="inline-flex items-center gap-2 text-bone">
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.4"
+    class={size === "lg" ? "h-8 w-8 shrink-0" : "h-6 w-6 shrink-0"}
+    aria-hidden="true"
+  >
+    <path
+      d="M12 3C7 3 3 7 3 13c0 4 3 7 7 7 6 0 11-5 11-14 0-1-.2-2-.5-3-3 1-6 2-8.5 4.5C10 9.5 9 12 9 15"
+    ></path>
+  </svg>
+  {
+    size === "lg" ? (
+      <span class="font-display uppercase leading-none">
+        <span class="block text-2xl tracking-tight">Eco Scour</span>
+        <span class="block pt-1 font-sans text-[0.65rem] font-medium tracking-[0.25em] text-bone/60">
+          Cleaning
+        </span>
+      </span>
+    ) : (
+      <span class="font-display text-lg uppercase tracking-tight">Eco Scour</span>
+    )
+  }
+</a>

@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --color-moss: #3a4632;
+  --color-pine: #1c221a;
+  --color-ink: #0d0d0d;
+  --color-clay: #ede7d9;
+  --color-bone: #f1ece1;
+
+  --font-display: "Anton", sans-serif;
+  --font-accent: "Playfair Display", serif;
+  --font-sans: "Hanken Grotesk", sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

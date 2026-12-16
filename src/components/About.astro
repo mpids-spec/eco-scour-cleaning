@@ -1,0 +1,59 @@
+---
+import { Image } from "astro:assets";
+import Grain from "./Grain.astro";
+// PREVIEW ONLY — not committed/pushed. Local-only stand-in so the client can
+// see the layout with a photo in place; swap for a real photo later.
+import previewPhoto from "../assets/gallery/kitchen-reno-combined.jpg";
+
+// TODO: replace the pine panel below with a real photo (team or a serviced
+// space) once the client supplies one that isn't a captioned IG story graphic
+// (see the note in Hero.astro — same asset gap).
+// TODO: confirm with client — the body copy below is written from their
+// published positioning, not a personal bio. Swap it if they'd rather use
+// their own voice/story.
+---
+
+<section id="about" class="bg-clay py-20 text-ink sm:py-28">
+  <div class="mx-auto grid max-w-6xl gap-12 px-6 md:grid-cols-2 md:items-stretch md:gap-16">
+    <div
+      class="relative isolate flex min-h-[320px] items-end overflow-hidden bg-pine p-10 text-bone sm:min-h-[420px]"
+    >
+      <Image
+        src={previewPhoto}
+        alt=""
+        width={800}
+        height={1000}
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+      <div class="absolute inset-0 bg-pine/60"></div>
+      <Grain opacity={0.12} />
+      <div class="absolute left-4 top-4 z-20 inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 font-sans text-xs font-bold uppercase tracking-wide text-bone sm:left-6 sm:top-6">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" class="h-3.5 w-3.5">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <circle cx="8.5" cy="9.5" r="1.5" />
+          <path d="M21 16.5l-5.7-5.7a2 2 0 0 0-2.8 0L4 19" />
+        </svg>
+        Your photo here
+      </div>
+      <p class="relative z-10 max-w-sm font-accent text-3xl italic leading-[1.25] pb-1 sm:text-4xl">
+        Because cleanliness should be safe.
+      </p>
+    </div>
+
+    <div class="flex flex-col justify-center">
+      <h2 class="font-display text-3xl uppercase leading-[0.95] tracking-tight sm:text-4xl">
+        Clean, without the chemicals.
+      </h2>
+      <p class="mt-6 max-w-[60ch] font-sans text-base leading-relaxed text-ink/80">
+        Eco Scour Cleaning brings eco steam technology and non-toxic products
+        into homes and offices across Calgary. No harsh chemicals means it's
+        safe around babies, pets, and anyone sensitive to strong products,
+        without cutting corners on the result.
+      </p>
+      <p class="mt-4 max-w-[60ch] font-sans text-base leading-relaxed text-ink/80">
+        The team is fully insured and covers regular upkeep, deep cleans,
+        move-in and move-out turnovers, and post-construction cleanup.
+      </p>
+    </div>
+  </div>
+</section>

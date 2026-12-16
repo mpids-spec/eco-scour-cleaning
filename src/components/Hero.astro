@@ -1,0 +1,96 @@
+---
+import { Image } from "astro:assets";
+import Grain from "./Grain.astro";
+// PREVIEW ONLY — not committed/pushed. Local-only stand-in so the client can
+// see the layout with a photo in place; swap for a real hero photo later.
+import previewPhoto from "../assets/gallery/microwave-stove-combined.jpg";
+
+// TODO: replace this type-only treatment once the client supplies a clean,
+// caption-free action or detail photo. The Instagram assets on hand are all
+// before/after story graphics with baked-in captions and logo watermarks
+// (reserved for the Phase 6 gallery), not usable as a muted hero backdrop.
+---
+
+<section class="relative isolate flex min-h-[62dvh] items-end overflow-hidden bg-moss text-bone sm:min-h-[80dvh]">
+  <Image
+    src={previewPhoto}
+    alt=""
+    width={1600}
+    height={1000}
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 bg-moss/70"></div>
+
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="0.5"
+    aria-hidden="true"
+    class="pointer-events-none absolute -right-16 top-1/2 hidden h-[150%] w-auto -translate-y-1/2 text-bone opacity-[0.07] md:block"
+  >
+    <path
+      d="M12 3C7 3 3 7 3 13c0 4 3 7 7 7 6 0 11-5 11-14 0-1-.2-2-.5-3-3 1-6 2-8.5 4.5C10 9.5 9 12 9 15"
+    ></path>
+  </svg>
+
+  <Grain opacity={0.1} />
+
+  <div class="absolute right-4 top-4 z-20 inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 font-sans text-xs font-bold uppercase tracking-wide text-bone sm:right-6 sm:top-6">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" class="h-3.5 w-3.5">
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <circle cx="8.5" cy="9.5" r="1.5" />
+      <path d="M21 16.5l-5.7-5.7a2 2 0 0 0-2.8 0L4 19" />
+    </svg>
+    Your photo here
+  </div>
+
+  <div class="relative z-10 mx-auto w-full max-w-6xl px-6 pb-16 pt-10 sm:pb-20">
+    <div class="hero-reveal max-w-3xl">
+      <h1 class="font-display text-5xl uppercase leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
+        Chemical-free cleaning
+      </h1>
+      <p class="mt-3 max-w-xl pb-1 font-accent text-2xl italic leading-[1.3] text-bone/90 sm:text-3xl">
+        safe for Calgary's kids, pets, and homes.
+      </p>
+      <p class="mt-8 max-w-md font-sans text-base text-bone/70">
+        Eco steam technology and non-toxic products for regular, deep, and
+        move-out cleans across Calgary.
+      </p>
+    </div>
+
+    <div class="hero-reveal hero-reveal--delay mt-10 flex flex-wrap items-center gap-4">
+      <a
+        href="#contact"
+        class="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 font-sans text-sm font-semibold text-bone hover:bg-ink/85"
+      >
+        Get a free quote <span aria-hidden="true">→</span>
+      </a>
+      <a
+        href="tel:10000000002"
+        class="inline-flex items-center gap-2 rounded-full border border-bone/30 px-6 py-3 font-sans text-sm font-semibold text-bone hover:border-bone/60"
+      >
+        Call (403) 969-0223
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-reveal {
+    animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .hero-reveal--delay {
+    animation-delay: 150ms;
+  }
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

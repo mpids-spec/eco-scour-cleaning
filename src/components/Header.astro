@@ -1,0 +1,114 @@
+---
+import Logo from "./Logo.astro";
+
+const links = [
+  { href: "#about", label: "About" },
+  { href: "#services", label: "Services" },
+  { href: "#gallery", label: "Gallery" },
+  { href: "#reviews", label: "Reviews" },
+  { href: "#contact", label: "Contact" },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-bone/10 bg-pine text-bone">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+    <Logo size="sm" />
+
+    <nav aria-label="Primary" class="hidden items-center gap-8 font-sans text-sm md:flex">
+      {
+        links.map((link) => (
+          <a href={link.href} class="text-bone/80 hover:text-bone">
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex shrink-0 items-center gap-2">
+      <a
+        href="#contact"
+        class="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 font-sans text-sm font-semibold text-bone hover:bg-ink/85"
+      >
+        Get a free quote <span aria-hidden="true">→</span>
+      </a>
+
+      <button
+        type="button"
+        id="menu-toggle"
+        class="inline-flex items-center justify-center rounded-full p-2 text-bone md:hidden"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg
+          class="menu-icon-open h-6 w-6"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+        >
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg
+          class="menu-icon-close hidden h-6 w-6"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+        >
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-menu"
+    aria-label="Mobile"
+    class="hidden border-t border-bone/10 bg-pine px-6 py-4 md:hidden"
+  >
+    <ul class="flex flex-col gap-4 font-sans text-sm">
+      {
+        links.map((link) => (
+          <li>
+            <a href={link.href} class="mobile-menu-link block text-bone/80">
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  const iconOpen = toggle?.querySelector(".menu-icon-open");
+  const iconClose = toggle?.querySelector(".menu-icon-close");
+
+  function closeMenu() {
+    menu?.classList.add("hidden");
+    toggle?.setAttribute("aria-expanded", "false");
+    iconOpen?.classList.remove("hidden");
+    iconClose?.classList.add("hidden");
+  }
+
+  toggle?.addEventListener("click", () => {
+    const isOpen = toggle.getAttribute("aria-expanded") === "true";
+    if (isOpen) {
+      closeMenu();
+    } else {
+      menu?.classList.remove("hidden");
+      toggle.setAttribute("aria-expanded", "true");
+      iconOpen?.classList.add("hidden");
+      iconClose?.classList.remove("hidden");
+    }
+  });
+
+  menu?.querySelectorAll(".mobile-menu-link").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+</script>
